@@ -58,20 +58,6 @@ const protect = async (req, res, next) => {
     // SAVE USER IN REQUEST
     // ==========================================
 
-    // req.user = {
-    //   id: user._id.toString(),
-
-    //   role: user.role,
-    // };
-    // req.user = {
-    //   id:
-    //     user.provider_id ||
-    //     user.pet_parent_id ||
-    //     user._id.toString(),
-    
-    //   role:
-    //     user.role,
-    // };
 
     req.user = {
       id: user._id.toString(),
@@ -83,25 +69,6 @@ const protect = async (req, res, next) => {
     // ==========================================
 // SAVE USER IN REQUEST
 // ==========================================
-
-// req.user = {
-//   id:
-//     user._id.toString(),
-
-//   pet_parent_id:
-//     user.pet_parent_id ||
-//     null,
-
-//   provider_id:
-//     user.provider_id ||
-//     null,
-
-//   role:
-//     user.role,
-// };
-
-
-
 
     next();
   } catch (error) {

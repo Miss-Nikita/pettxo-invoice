@@ -1,57 +1,37 @@
-const express =
-  require("express");
+const express = require("express");
 
-const router =
-  express.Router();
+const router = express.Router();
 
-const Provider =
-  require("../models/Provider");
+const Provider = require("../models/Provider");
 
 // CREATE PROVIDER
 
-router.post(
-  "/",
-  async (req, res) => {
+router.post("/", async (req, res) => {
+  try {
+    const provider = await Provider.create({
+      provider_id: req.body.provider_id,
 
-    try {
+      display_name: req.body.display_name,
 
-      const provider =
-        await Provider.create({
+      business_name: req.body.business_name,
 
-          provider_id:
-            req.body.provider_id,
+      bank_account_last4: req.body.bank_account_last4,
 
-          display_name:
-            req.body.display_name,
+      platform_earnings_fy: req.body.platform_earnings_fy,
+    });
 
-          business_name:
-            req.body.business_name,
+    res.status(201).json({
+      success: true,
 
-          bank_account_last4:
-            req.body.bank_account_last4,
+      data: provider,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
 
-          platform_earnings_fy:
-            req.body.platform_earnings_fy,
-        });
-
-      res.status(201).json({
-
-        success: true,
-
-        data: provider,
-      });
-
-    } catch (error) {
-
-      res.status(500).json({
-
-        success: false,
-
-        message:
-          error.message,
-      });
-    }
+      message: error.message,
+    });
   }
-);
+});
 
 module.exports = router;

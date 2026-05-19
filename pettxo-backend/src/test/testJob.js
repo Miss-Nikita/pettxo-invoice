@@ -32,7 +32,7 @@ async function runTestJob() {
       {
         attempts: 3,
         backoff: { type: "fixed", delay: 5000 }, // 5 sec retry
-      }
+      },
     );
 
     console.log("Test job enqueued with ID:", job.id);

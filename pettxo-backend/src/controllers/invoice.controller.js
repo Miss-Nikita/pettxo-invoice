@@ -308,48 +308,6 @@ const getFailedInvoices = async (req, res) => {
 // REGENERATE FAILED INVOICE
 // ==========================================
 
-// const regenerateInvoice = async (req, res) => {
-//   try {
-//     const { bookingId, type } = req.body;
-
-//     const failedInvoice = await Invoice.findOne({
-//       booking_id: bookingId,
-
-//       type,
-
-//       generation_status: "failed",
-//     });
-
-//     if (!failedInvoice) {
-//       return res.status(404).json({
-//         success: false,
-
-//         message: "Failed invoice not found",
-//       });
-//     }
-
-//     const newInvoice = await createInvoice(type, {
-//       booking_id: failedInvoice.booking_id,
-//       pet_parent_id: failedInvoice.pet_parent_id,
-//       provider_id: failedInvoice.provider_id,
-//       gross_amount: failedInvoice.gross_amount,
-//       platform_fee: failedInvoice.platform_fee,
-//       tds_amount: failedInvoice.tds_amount,
-//       provider_payout: failedInvoice.provider_payout,
-//     });
-
-//     res.status(200).json({
-//       success: true,
-//       message: "Invoice regenerated successfully",
-//       data: newInvoice,
-//     });
-//   } catch (error) {
-//     res.status(500).json({
-//       success: false,
-//       message: error.message,
-//     });
-//   }
-// };
 
 const regenerateInvoice = async (req, res) => {
   try {

@@ -1,77 +1,47 @@
 require("dotenv").config();
 
-const nodemailer =
-  require("nodemailer");
+const nodemailer = require("nodemailer");
 
-const sendInvoiceEmail =
-  async ({
-    to,
-    subject,
-    text,
-    pdfPath,
-  }) => {
+const sendInvoiceEmail = async ({ to, subject, text, pdfPath }) => {
+  try {
+    const transporter = nodemailer.createTransport({
+      service: "gmail",
 
-    try {
+      auth: {
+        user: process.env.EMAIL_USER,
 
-      const transporter =
-        nodemailer.createTransport({
+        pass: process.env.EMAIL_PASS,
+      },
+    });
 
-          service: "gmail",
+    await transporter.verify();
 
-          auth: {
-            user:
-              process.env.EMAIL_USER,
+    console.log("MAIL SERVER CONNECTED");
 
-            pass:
-              process.env.EMAIL_PASS,
-          },
-        });
+    const mailOptions = {
+      from: process.env.EMAIL_USER,
 
-      await transporter.verify();
+      to,
 
-      console.log(
-        "MAIL SERVER CONNECTED"
-      );
+      subject,
 
-      const mailOptions = {
+      text,
 
-        from:
-          process.env.EMAIL_USER,
+      attachments: [
+        {
+          filename: "invoice.pdf",
 
-        to,
+          path: pdfPath,
+        },
+      ],
+    };
 
-        subject,
+    const info = await transporter.sendMail(mailOptions);
 
-        text,
+    console.log("EMAIL SENT:", info.response);
+  } catch (error) {
+    console.log("EMAIL ERROR:", error.message);
+  }
+};
 
-        attachments: [
-          {
-            filename:
-              "invoice.pdf",
-
-            path: pdfPath,
-          },
-        ],
-      };
-
-      const info =
-        await transporter.sendMail(
-          mailOptions
-        );
-
-      console.log(
-        "EMAIL SENT:",
-        info.response
-      );
-
-    } catch (error) {
-
-      console.log(
-        "EMAIL ERROR:",
-        error.message
-      );
-    }
-  };
-
-module.exports =
-  sendInvoiceEmail;
+module.exports = sendInvoiceEmail;

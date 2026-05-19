@@ -71,7 +71,6 @@ const updateBookingStatus = async (req, res) => {
     // UPDATE STATUS
     // ==========================================
     const newStatus = req.body.booking_status;
-
     // ==========================================
     // VALIDATE STATUS TRANSITION
     // ==========================================
@@ -113,44 +112,6 @@ const updateBookingStatus = async (req, res) => {
     //     booking_id: booking.booking_id,
     //     type: "receipt",
     //   });
-
-    //   if (!existingReceipt) {
-    //     // await createInvoice("receipt", {
-    //     //   booking_id: booking.booking_id,
-    //     //   pet_parent_id: booking.pet_parent_id,
-    //     //   provider_id: booking.provider_id,
-    //     //   service_name: booking.service_name,
-    //     //   pet_name: booking.pet_name,
-    //     //   booked_date: booking.booked_date,
-    //     //   booked_slot: booking.booked_slot,
-    //     //   gross_amount: booking.gross_amount,
-    //     //   email: booking.email,
-    //     //   payment_method: booking.payment_method,
-    //     //   razorpay_payment_id: booking.razorpay_payment_id,
-    //     // });
-    //     // console.log("RECEIPT GENERATED");
-    //     // ==========================================
-    //     // AUTO GENERATE RECEIPT
-    //     // ==========================================
-
-    //     await createInvoice("receipt", {
-    //       booking_id: booking._id,
-    //       pet_parent_id: booking.pet_parent_id,
-    //       provider_id: booking.provider_id,
-    //       gross_amount: booking.gross_amount,
-    //       payment_method: booking.payment_method,
-    //       razorpay_payment_id: booking.razorpay_payment_id,
-    //       service_name: booking.service_name,
-    //       pet_name: booking.pet_name,
-    //       booked_date: booking.booked_date,
-    //       booked_slot: booking.booked_slot,
-    //       email: booking.email,
-    //     });
-    //     console.log("RECEIPT GENERATED");
-    //   } else {
-    //     console.log("RECEIPT ALREADY EXISTS");
-    //   }
-    // }
 
     // ==========================================
     // EARNINGS GENERATION
@@ -200,26 +161,6 @@ const updateBookingStatus = async (req, res) => {
         //   // CREATE EARNINGS INVOICE
         //   // ==========================================
 
-        //   await createInvoice("earnings", {
-        //     booking_id: booking.booking_id,
-        //     pet_parent_id: booking.pet_parent_id,
-        //     provider_id: booking.provider_id,
-        //     gross_amount: booking.gross_amount,
-        //     platform_fee: platformFee,
-        //     provider_payout: tdsResult.provider_payout,
-        //     tds_amount: tdsResult.tds_amount,
-        //     tds_applicable: tdsResult.tds_applicable,
-        //     service_name: booking.service_name,
-        //     pet_name: booking.pet_name,
-        //     booked_date: booking.booked_date,
-        //     booked_slot: booking.booked_slot,
-        //     email: booking.email,
-        //     bank_account_last4: provider?.bank_account_last4 || "0000",
-        //   });
-
-        //   console.log("EARNINGS INVOICE GENERATED");
-        // } else {
-        //   console.log("EARNINGS INVOICE ALREADY EXISTS");
         // ==========================================
         // APPLY TDS
         // ==========================================
@@ -234,39 +175,8 @@ const updateBookingStatus = async (req, res) => {
         // CREATE EARNINGS INVOICE
         // ==========================================
 
-        // await createInvoice("earnings", {
-        //   booking_id: booking.booking_id,
-        //   pet_parent_id: booking.pet_parent_id,
-        //   provider_id: booking.provider_id,
-        //   gross_amount: booking.gross_amount,
-        //   platform_fee: platformFee,
-        //   // provider_payout: tdsResult.provider_payout,
-        //   // tds_amount: tdsResult.tds_amount,
-        //   // tds_applicable: tdsResult.tds_applicable,
-        //   tds_amount: tdsResult.tds_amount,
-        //   tds_applicable: tdsResult.tds_applicable,
-        //   provider_payout: tdsResult.provider_payout,
-        //   // ==========================================
-        //   // EXTRA METADATA
-        //   // ==========================================
-
-        //   provider_name: provider.provider_name || "Unknown Provider",
-        //   pet_parent_name: booking.pet_parent_name || "Pet Parent",
-        //   service_name: booking.service_name,
-        //   pet_name: booking.pet_name,
-        //   booked_date: booking.booked_date,
-        //   booked_slot: booking.booked_slot,
-        //   email: booking.email,
-        //   bank_account_last4: provider?.bank_account_last4 || "0000",
-        // });
-
-        await invoiceQueue.add(
-          "generateEarnings",
-
-          {
-            type: "earnings",
-
-            invoiceData: {
+        await invoiceQueue.add("generateEarnings",{
+            type: "earnings",invoiceData: {
               booking_id: booking.booking_id,
               pet_parent_id: booking.pet_parent_id,
               provider_id: booking.provider_id,

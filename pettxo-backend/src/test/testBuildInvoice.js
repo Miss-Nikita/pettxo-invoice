@@ -1,7 +1,5 @@
 // src/test/testBuildInvoice.js
-
 const buildInvoiceData = require("../utils/buildInvoiceData");
-
 
 // Dummy booking data
 const booking = {
